@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#FDFBF7] text-[#4A3F35] antialiased;
+    font-family: 'Inter', 'Noto Serif SC', serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-serif-sc {
+  font-family: 'Noto Serif SC', serif;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
