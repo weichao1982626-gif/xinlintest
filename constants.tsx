@@ -1,5 +1,4 @@
-
-import { TestInfo } from './types';
+import { TestInfo, Question, Option } from './types';
 
 export const TESTS: TestInfo[] = [
   {
@@ -49,7 +48,7 @@ const THEMED_ANSWERS = {
   ]
 };
 
-export const generateQuestions = (category: string): any[] => {
+export const generateQuestions = (category: string): Question[] => {
   const categoryConfigs = {
     enneagram: [
       { text: "当面临一个突如其来的重大选择时：", theme: "stress" },
@@ -95,7 +94,7 @@ export const generateQuestions = (category: string): any[] => {
     "在回忆往事的过程中", "在期待未来的时候"
   ];
 
-  const questions = [];
+  const questions: Question[] = [];
   const templates = categoryConfigs[category as keyof typeof categoryConfigs] || categoryConfigs.enneagram;
   
   // 生成 210 道题目
@@ -108,11 +107,12 @@ export const generateQuestions = (category: string): any[] => {
     const fullText = i > templates.length ? `${contexts[contextIdx]}，${template.text}` : template.text;
     
     // 根据主题选取匹配的答案池
-    const answerPool = THEMED_ANSWERS[template.theme as keyof typeof THEMED_ANSWERS];
+    const themeKey = template.theme as keyof typeof THEMED_ANSWERS;
+    const answerPool = THEMED_ANSWERS[themeKey];
     // 使用索引动态选取一组选项，确保选项文案的多样性
     const optionSet = answerPool[i % answerPool.length];
 
-    const options = optionSet.map((text, idx) => ({
+    const options: Option[] = optionSet.map((text, idx) => ({
       id: `q${i}-o${idx}`,
       text: text,
       score: { 
